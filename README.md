@@ -30,7 +30,7 @@
 ## 🏆 Top repositórios
 
 <!--COUNT:START-->
-**111** repositórios públicos · atualizado em 2026-11-23
+**112** repositórios públicos · atualizado em 2026-11-30
 <!--COUNT:END-->
 
 <!--TOP:START-->
@@ -38,9 +38,9 @@
 |---|---|---|---|
 | [**tokenix**](https://github.com/juninmd/tokenix) | Rust | ⭐ 15 | Local semantic search, symbol graphs, secret scanning and output filters that save 60-90% of LLM tokens for coding agents. |
 | [**roadmap-developer**](https://github.com/juninmd/roadmap-developer) | TypeScript | ⭐ 7 | Roadmap Developer 2026: study tracks from junior to specialist, focused on AI, architecture and green software. |
+| [**canto-widget**](https://github.com/juninmd/canto-widget) | TypeScript | ⭐ 6 | Corner widget desktop app (Tauri + React) with an encrypted vault and zero-knowledge sync to Google Drive. |
 | [**dotfiles**](https://github.com/juninmd/dotfiles) | Shell | ⭐ 6 | Reproducible dev environment for Windows, macOS and Linux with a TUI installer and checksum-verified bootstrap. |
-| [**canto-widget**](https://github.com/juninmd/canto-widget) | TypeScript | ⭐ 4 | Corner widget desktop app (Tauri + React) with an encrypted vault and zero-knowledge sync to Google Drive. |
-| [**awesome-tools**](https://github.com/juninmd/awesome-tools) | Python | ⭐ 3 | Curated collection of developer tools, utilities, learning resources and productivity picks. |
+| [**ultimate-mugen**](https://github.com/juninmd/ultimate-mugen) | Rust | ⭐ 3 | Modern 2D fighting game engine in Rust that runs classic M.U.G.E.N characters and stages on desktop, mobile and web. |
 | [**github-assistance**](https://github.com/juninmd/github-assistance) | TypeScript | ⭐ 3 | Fleet of 17 AI agents that maintains a GitHub portfolio: PR review and merge, secret scans, dependency and README upkeep. |
 <!--TOP:END-->
 
@@ -48,12 +48,12 @@
 
 <!--LANGS:START-->
 ```text
-TypeScript   ████████████████████ 60
+TypeScript   ████████████████████ 61
 JavaScript   ██████ 17
 Python       ████ 11
 Rust         ███ 10
+C#           █ 2
 Dart         █ 2
-C#           █ 1
 ```
 <!--LANGS:END-->
 
