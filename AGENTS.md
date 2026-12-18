@@ -18,9 +18,9 @@ Profile repository for `juninmd` (GitHub profile README). The README is partly g
 
 - `README.md` — profile page; dynamic sections are rewritten by the script
 - `scripts/update-readme.mjs` — fetches data and rewrites README sections
-- `test/update-readme.test.mjs` — tests for the script
+- `test/` — `node --test` tests for the script and repository configuration
 - `assets/hero.svg`, `devcard.svg` — visual elements
-- `.github/workflows/` — `validate.yml` (tests and README script), `update-readme.yml`, `release-drafter.yml`, `sast.yml`, `security.yml`
+- `.github/workflows/` — `validate.yml` (reusable validation), `update-readme.yml` (weekly schedule + manual dispatch), `release-drafter.yml`, `sast.yml`, `security.yml`
 - `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `GEMINI.md` — roadmap, history, contribution rules, Gemini guidance
 
 ## Conventions
@@ -41,7 +41,7 @@ Profile repository for `juninmd` (GitHub profile README). The README is partly g
 ## Future Roadmap
 
 1. **Automated README updates:** fetch latest blog posts or videos and update the README automatically.
-2. **Workflow optimization:** audit `metrics.yml`, `snake.yml` and `main.yml` for optimizations or deprecated actions. (Partly done: permissions, triggers and linting fixed.)
+2. **Workflow optimization:** keep active workflows on least-privilege permissions, timeouts and current action versions; do not reference removed workflow files. (Partly done: permissions, triggers and scheduled README refresh fixed.)
 3. **Profile consistency:** make all visual elements (badges, SVGs) share one theme and palette.
 4. **Test coverage:** add unit tests for any custom script or action added.
 
