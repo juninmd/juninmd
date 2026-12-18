@@ -18,10 +18,25 @@ test('pickTop ignora forks, arquivados, privados e o repo do perfil', () => {
   assert.deepEqual(pickTop(list).map((r) => r.name), ['e', 'a']);
 });
 
-test('renderTable escapa pipes e trata descrição vazia', () => {
-  const t = renderTable([repo('a', 2), repo('b', 1, { description: null })]);
+test('renderTable escapa pipes, barras invertidas e quebras de linha, e trata descrição vazia', () => {
+  const t = renderTable([repo('a', 2), repo('b', 1, { description: 'linha1\\|x\nlinha2' }), repo('c', 0, { description: null })]);
   assert.match(t, /a\\\|b/);
+  assert.match(t, /linha1\\\\\\\|x linha2/);
   assert.match(t, /\| — \|$/m);
+  assert.equal(t.split('\n').length, 5);
+});
+
+test('renderLangs ignora forks, arquivados, privados e o repo do perfil', () => {
+  const out = renderLangs([
+    repo('a', 0, { language: 'Rust' }),
+    repo('b', 0, { language: 'Rust', archived: true }),
+    repo('c', 0, { language: 'Rust', fork: true }),
+    repo('d', 0, { language: 'Rust', private: true }),
+    repo('juninmd', 0, { language: 'Rust' }),
+    repo('e', 0, { language: 'Go' }),
+  ]);
+  assert.match(out, /Rust\s+█{20} 1/);
+  assert.match(out, /Go\s+█{20} 1/);
 });
 
 test('renderLangs gera barras proporcionais', () => {

@@ -13,10 +13,13 @@ export function replaceSection(text, name, body) {
   return text.replace(re, (_, start, end) => `${start}\n${body}\n${end}`);
 }
 
+/** Repos públicos e ativos do próprio usuário (exclui forks, arquivados e o repo do perfil). */
+const isVisible = (r) => !r.fork && !r.archived && !r.private && r.name !== USER;
+
 /** Filtra repos públicos próprios e ordena por estrelas (desempate: push mais recente; repo vazio tem `pushed_at` nulo). */
 export function pickTop(repos, n = 6) {
   return repos
-    .filter((r) => !r.fork && !r.archived && !r.private && r.name !== USER)
+    .filter(isVisible)
     .sort((a, b) => b.stargazers_count - a.stargazers_count || (b.pushed_at || '').localeCompare(a.pushed_at || ''))
     .slice(0, n);
 }
@@ -24,7 +27,11 @@ export function pickTop(repos, n = 6) {
 /** Linhas de tabela markdown para os repositórios. */
 export function renderTable(repos) {
   const rows = repos.map((r) => {
-    const desc = (r.description || '—').replace(/\|/g, '\\|');
+    // Escapa barra invertida antes do pipe e achata quebras de linha para não quebrar a tabela.
+    const desc = (r.description || '—')
+      .replace(/\\/g, '\\\\')
+      .replace(/\|/g, '\\|')
+      .replace(/[\r\n]+/g, ' ');
     return `| [**${r.name}**](${r.html_url}) | ${r.language || '—'} | ⭐ ${r.stargazers_count} | ${desc} |`;
   });
   return ['| Repo | Linguagem | Stars | Descrição |', '|---|---|---|---|', ...rows].join('\n');
@@ -33,7 +40,7 @@ export function renderTable(repos) {
 /** Distribuição de linguagens como barras de texto. */
 export function renderLangs(repos, n = 6) {
   const count = {};
-  for (const r of repos) if (r.language && !r.fork && !r.private) count[r.language] = (count[r.language] || 0) + 1;
+  for (const r of repos) if (r.language && isVisible(r)) count[r.language] = (count[r.language] || 0) + 1;
   const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, n);
   const max = top[0]?.[1] || 1;
   const lines = top.map(([l, c]) => `${l.padEnd(12)} ${'█'.repeat(Math.max(1, Math.round((c / max) * 20)))} ${c}`);
