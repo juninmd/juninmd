@@ -64,5 +64,5 @@ Dart         █ 2
 </div>
 
 <div align="center">
-  <sub>Seções dinâmicas geradas por <a href="scripts/update-readme.mjs"><code>scripts/update-readme.mjs</code></a> — rode o workflow <i>Update README</i> para renovar.</sub>
+  <sub>Seções dinâmicas geradas por <a href="scripts/update-readme.mjs"><code>scripts/update-readme.mjs</code></a> — atualizadas semanalmente ou manualmente pelo workflow <i>Update README</i>.</sub>
 </div>

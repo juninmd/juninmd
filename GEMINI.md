@@ -2,31 +2,22 @@
 
 ## Current State
 - This is a GitHub profile repository (`juninmd/juninmd`).
-- It contains a `README.md` with dynamic content (stats, snake animation, devcard).
-- It uses GitHub Actions (`.github/workflows/`) to update this content:
-    - `main.yml`: Updates DevCard.
-    - `metrics.yml`: Updates GitHub Metrics.
-    - `snake.yml`: Generates snake animation.
-    - `release.yml`: Semantic Release.
-    - `ci.yml`: YAML Linting.
-- `devcard.svg` is present in the root.
-- `package.json` and `package-lock.json` are now present for managing dependencies.
+- `README.md` has dynamic sections (repository count, top repos, language distribution) rewritten between `<!--NAME:START/END-->` markers by `scripts/update-readme.mjs`; `assets/hero.svg` and `devcard.svg` are static visual assets.
+- Active workflows in `.github/workflows/`:
+  - `validate.yml`: reusable validation from `juninmd/base-actions` on pull requests and pushes to `main`/`master`.
+  - `update-readme.yml`: weekly schedule (`0 6 * * 1`) plus `workflow_dispatch`; runs tests, refreshes the README and commits with `[skip ci]`.
+  - `release-drafter.yml`: updates release drafts on pushes and pull requests.
+  - `sast.yml` and `security.yml`: reusable SAST and security scans from `juninmd/base-actions`.
+- Node.js scripts use the built-in `node --test` runner; package manager is npm (`package-lock.json`).
+- `devDependencies` exist only for semantic-release tooling; no workflow in this repository runs semantic-release.
 
 ## Learnings
-- The repository lacked standard contribution documents (`CONTRIBUTING.md`, etc.), which have now been added.
-- A CI pipeline for validating YAML files was missing and is being implemented.
-- The repository relies heavily on external actions (`dailydotdev/action-devcard`, `lowlighter/metrics`, `Platane/snk`).
-- **[New]** Switching to local dependencies for Semantic Release (`npm ci`) improves reproducibility and avoids global install issues.
-- **[New]** Strict YAML linting (`yamllint`) requires careful configuration, especially ignoring `node_modules` and handling indentation.
+- Older `main.yml`, `metrics.yml`, `snake.yml`, `release.yml` and `ci.yml` workflows were removed; do not reference them.
+- Keep generated README sections intact; `update-readme.yml` commits changes to the default branch on its own.
+- Keep YAML files valid UTF-8; encoding corruption breaks workflow/config parsers.
+- The README updater relies only on Node built-ins and GitHub's REST API; tests cover the pure rendering functions without network access.
 
 ## Roadmap Adjustments
-- Focus on maintaining the stability of the workflows.
-- Ensure the `README.md` remains visually appealing and functional.
-- **[New]** Monitor workflow execution for permissions issues.
-
-## 2026-10-23 Profile Revamp
-- README redesigned: animated `assets/hero.svg` (self-hosted, no third-party dependency), featured project (tokenix), auto-generated Top repos / Languages sections.
-- `scripts/update-readme.mjs` rewrites sections between `<!--NAME:START/END-->` markers; tested via `npm test` (node:test).
-- Workflow `update-readme.yml` is `workflow_dispatch` only — cron schedules were removed on purpose earlier.
-- Removed fragile third-party widgets (github-readme-stats, streak, trophy, view counter). Snake image still read from the `output` branch.
-- Sandbox cannot reach api.github.com; README seed data came from the GitHub MCP.
+- Focus on maintaining workflow stability and least-privilege permissions.
+- Keep the `README.md` visually consistent and functional.
+- Run `npm test` and YAML validation before merging changes to scripts or workflows.

@@ -7,7 +7,10 @@ Thank you for your interest in contributing to my profile repository! This repos
 1.  **Fork the repository**.
 2.  **Create a branch** for your feature or fix.
 3.  **Make your changes**.
-4.  **Test your changes** (e.g., if you modify workflows, ensure they are valid YAML).
+4.  **Test your changes**:
+    - `npm ci` to install dependencies.
+    - `npm test` to run the test suite.
+    - `yamllint -c .yamllint .github/workflows` if you modify workflows.
 5.  **Submit a Pull Request**.
 
 ## Guidelines
