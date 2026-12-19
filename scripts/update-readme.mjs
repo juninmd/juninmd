@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 const USER = 'juninmd';
 const README = new URL('../README.md', import.meta.url);
+// Repos fora de qualquer destaque automático (o README do perfil é curado).
+const EXCLUDED = new Set(['tokenix', 'token-x']);
 
 /** Troca o conteúdo entre `<!--NAME:START-->` e `<!--NAME:END-->`. */
 export function replaceSection(text, name, body) {
@@ -13,8 +15,13 @@ export function replaceSection(text, name, body) {
   return text.replace(re, (_, start, end) => `${start}\n${body}\n${end}`);
 }
 
-/** Repos públicos e ativos do próprio usuário (exclui forks, arquivados e o repo do perfil). */
-const isVisible = (r) => !r.fork && !r.archived && !r.private && r.name !== USER;
+/** Seção opcional: só atualiza se o marcador existir no README. */
+export function hasSection(text, name) {
+  return new RegExp(`<!--${name}:START-->[\\s\\S]*?<!--${name}:END-->`).test(text);
+}
+
+/** Repos públicos e ativos do próprio usuário (exclui forks, arquivados, o repo do perfil e os excluídos). */
+const isVisible = (r) => !r.fork && !r.archived && !r.private && r.name !== USER && !EXCLUDED.has(String(r.name).toLowerCase());
 
 /** Filtra repos públicos próprios e ordena por estrelas (desempate: push mais recente; repo vazio tem `pushed_at` nulo). */
 export function pickTop(repos, n = 6) {
@@ -47,6 +54,20 @@ export function renderLangs(repos, n = 6) {
   return '```text\n' + lines.join('\n') + '\n```';
 }
 
+/** Contador público em HTML discreto para o rodapé. */
+export function renderCount(count, date) {
+  return `<p align="center"><sub><strong>${count}</strong> repositórios públicos · atualizado em ${date}</sub></p>`;
+}
+
+/** Aplica as seções dinâmicas presentes no README (TOP/LANGS/COUNT são opcionais). */
+export function updateReadme(text, repos, date = new Date().toISOString().slice(0, 10)) {
+  let md = text;
+  if (hasSection(md, 'TOP')) md = replaceSection(md, 'TOP', renderTable(pickTop(repos)));
+  if (hasSection(md, 'LANGS')) md = replaceSection(md, 'LANGS', renderLangs(repos));
+  if (hasSection(md, 'COUNT')) md = replaceSection(md, 'COUNT', renderCount(repos.length, date));
+  return md;
+}
+
 async function fetchRepos() {
   const headers = { 'User-Agent': USER, Accept: 'application/vnd.github+json' };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -63,10 +84,7 @@ async function fetchRepos() {
 
 async function main() {
   const repos = (await fetchRepos()).filter((r) => !r.private);
-  let md = await readFile(README, 'utf8');
-  md = replaceSection(md, 'TOP', renderTable(pickTop(repos)));
-  md = replaceSection(md, 'LANGS', renderLangs(repos));
-  md = replaceSection(md, 'COUNT', `**${repos.length}** repositórios públicos · atualizado em ${new Date().toISOString().slice(0, 10)}`);
+  const md = updateReadme(await readFile(README, 'utf8'), repos);
   await writeFile(README, md);
 }
 

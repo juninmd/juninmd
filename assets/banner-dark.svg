@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Antonio Carlos (juninmd) — Tech Lead na LuizaLabs, Franca, SP, Brasil">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#f2f0ea" opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="278" rx="18" fill="#111315" stroke="#2a2d30"/>
+  <rect x="1" y="1" width="1198" height="278" rx="18" fill="url(#dots)"/>
+  <rect x="1" y="1" width="8" height="278" rx="4" fill="#5eead4"/>
+
+  <text x="64" y="92" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="600" letter-spacing="2.4" fill="#5eead4">TECH LEAD NA LUIZALABS</text>
+  <text x="64" y="166" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-2.2" fill="#f2f0ea">Antonio Carlos</text>
+  <text x="64" y="212" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="19" fill="#9a978f">github.com/juninmd</text>
+  <circle cx="300" cy="206" r="3" fill="#f59e0b"/>
+  <text x="316" y="212" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#9a978f">Franca, SP · Brasil</text>
+
+  <line x1="724" y1="70" x2="724" y2="210" stroke="#2a2d30"/>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="758" y="88" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#74716a">BASE</text>
+    <text x="758" y="111" font-size="16" font-weight="600" fill="#f2f0ea">Franca, São Paulo</text>
+    <text x="758" y="148" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#74716a">STACK</text>
+    <text x="758" y="171" font-size="16" font-weight="600" fill="#f2f0ea">TypeScript · Rust · Java · Kotlin</text>
+    <text x="758" y="208" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#74716a">FOCO</text>
+    <text x="758" y="231" font-size="16" font-weight="600" fill="#f2f0ea">Web · Desktop · IA</text>
+  </g>
+</svg>
