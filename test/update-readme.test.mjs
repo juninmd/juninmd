@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { replaceSection, pickTop, renderTable, renderLangs } from '../scripts/update-readme.mjs';
+import { replaceSection, hasSection, pickTop, renderTable, renderLangs, renderCount, updateReadme } from '../scripts/update-readme.mjs';
 
 const repo = (name, stars, extra = {}) => ({
   name, html_url: `https://github.com/juninmd/${name}`, language: 'Rust', description: 'a|b',
@@ -12,9 +12,10 @@ test('replaceSection troca apenas o miolo', () => {
   assert.throws(() => replaceSection('sem marcador', 'A', 'n'), /não encontrado/);
 });
 
-test('pickTop ignora forks, arquivados, privados e o repo do perfil', () => {
+test('pickTop ignora forks, arquivados, privados, o repo do perfil e tokenix', () => {
   const list = [repo('a', 1), repo('b', 9, { fork: true }), repo('c', 5, { archived: true }),
-    repo('d', 7, { private: true }), repo('juninmd', 99), repo('e', 3)];
+    repo('d', 7, { private: true }), repo('juninmd', 99), repo('e', 3),
+    repo('tokenix', 100), repo('Token-X', 98)];
   assert.deepEqual(pickTop(list).map((r) => r.name), ['e', 'a']);
 });
 
@@ -54,4 +55,24 @@ test('replaceSection insere o corpo literalmente, mesmo com padrões de substitu
   const md = 'a<!--TOP:START-->x<!--TOP:END-->b';
   const body = '| preco | Preços em R$100 e $& de desconto |';
   assert.equal(replaceSection(md, 'TOP', body), `a<!--TOP:START-->\n${body}\n<!--TOP:END-->b`);
+});
+
+test('renderLangs também ignora tokenix', () => {
+  const out = renderLangs([repo('a', 0, { language: 'Rust' }), repo('tokenix', 0, { language: 'Rust' })]);
+  assert.match(out, /Rust\s+█{20} 1/);
+});
+
+test('updateReadme atualiza apenas seções presentes e não exige TOP/LANGS', () => {
+  const md = 'intro\n<!--COUNT:START-->antigo<!--COUNT:END-->\nfim';
+  const out = updateReadme(md, [repo('a', 2), repo('tokenix', 9)], '2026-12-19');
+  assert.equal(out, `intro\n<!--COUNT:START-->\n${renderCount(2, '2026-12-19')}\n<!--COUNT:END-->\nfim`);
+  assert.ok(hasSection(md, 'COUNT'));
+  assert.equal(hasSection(md, 'TOP'), false);
+});
+
+test('updateReadme não reintroduz tokenix em README com marcadores legados', () => {
+  const md = '<!--TOP:START--><!--TOP:END-->\n<!--LANGS:START--><!--LANGS:END-->';
+  const out = updateReadme(md, [repo('canto-widget', 2), repo('tokenix', 99)], '2026-12-19');
+  assert.match(out, /canto-widget/);
+  assert.ok(!/tokenix/i.test(out));
 });

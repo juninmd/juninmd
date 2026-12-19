@@ -1,68 +1,48 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:800080,100:000000&height=220&section=header&text=JUNINMD&fontSize=80&fontAlign=50&fontAlignY=38&animation=fadeIn&fontColor=ffffff&desc=Digital%20Alchemist%20%7C%20Tech%20Lead&descSize=20&descAlign=50&descAlignY=62" alt="Juninmd" width="100%"/>
-  <br/>
-  <img src="assets/hero.svg" alt="whoami — Antonio Carlos, Tech Lead @luizalabs" width="760"/>
-  <br/><br/>
-  <a href="https://github.com/juninmd?tab=repositories"><img src="https://img.shields.io/badge/Repos-Explorar-7b2cbf?style=for-the-badge&logo=github&logoColor=white" alt="Repositórios"/></a>
-  <a href="https://linkedin.com/in/jracn"><img src="https://img.shields.io/badge/LinkedIn-Conectar-0077b5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://medium.com/antoniocarlosjr"><img src="https://img.shields.io/badge/Medium-Ler-000000?style=for-the-badge&logo=medium&logoColor=white" alt="Medium"/></a>
-  <a href="https://twitter.com/junin_md"><img src="https://img.shields.io/badge/X-@junin__md-1da1f2?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="Antonio Carlos — Tech Lead na LuizaLabs, Franca, SP" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/juninmd">GitHub</a> ·
+  <a href="https://linkedin.com/in/jracn">LinkedIn</a> ·
+  <a href="https://twitter.com/junin_md">X</a>
+</p>
+
+Sou **Antonio Carlos**, Tech Lead na **LuizaLabs**. Construo produtos e ferramentas para web, desktop e IA — de um motor de luta 2D em Rust a agentes que cuidam do próprio repositório. Gosto de interfaces enxutas, automação explícita e decisões guiadas por evidência.
+
+## Projetos em destaque
+
+| Projeto | Sobre |
+| --- | --- |
+| [**roadmap-developer**](https://github.com/juninmd/roadmap-developer) <br> <sub>TypeScript · 8 ★</sub> | Roadmap Developer 2026: trilhas de estudo do júnior ao especialista, com foco em IA, arquitetura e software verde. |
+| [**canto-widget**](https://github.com/juninmd/canto-widget) <br> <sub>TypeScript · 6 ★</sub> | Widget de canto para desktop (Tauri + React) com cofre criptografado e sincronização zero-knowledge com o Google Drive. |
+| [**dotfiles**](https://github.com/juninmd/dotfiles) <br> <sub>Shell · 6 ★</sub> | Ambiente de desenvolvimento reproduzível para Windows, macOS e Linux, com instalador TUI e bootstrap verificado por checksum. |
+| [**ultimate-mugen**](https://github.com/juninmd/ultimate-mugen) <br> <sub>Rust · 5 ★</sub> | Motor de jogo de luta 2D moderno em Rust que roda personagens e cenários clássicos do M.U.G.E.N em desktop, mobile e web. |
+| [**github-assistance**](https://github.com/juninmd/github-assistance) <br> <sub>TypeScript · 3 ★</sub> | Conjunto de 17 agentes de IA que mantém um portfólio no GitHub: revisão e merge de PRs, varredura de segredos, dependências e README. |
+| [**preco-vivo**](https://github.com/juninmd/preco-vivo) <br> <sub>TypeScript · 3 ★</sub> | Leia o QR Code da NFC-e de um mercado brasileiro e acompanhe a evolução do preço de cada produto ao longo do tempo. |
+| [**skills**](https://github.com/juninmd/skills) <br> <sub>JavaScript · 2 ★</sub> | 39 skills de engenharia que transformam assistentes de código em operadores guiados por evidências, da descoberta de intenção à prova reproduzível. |
+| [**mika**](https://github.com/juninmd/mika) <br> <sub>TypeScript · 1 ★</sub> | Companheiro de desktop com IA que conversa por voz ou texto, enxerga a tela e lembra o contexto. Tauri + Rust, orientado a plugins. |
+
+## Também em atividade
+
+- [santos-e-beatos](https://github.com/juninmd/santos-e-beatos) — JavaScript · 3 ★ · catálogo com mais de 400 santos e beatos católicos, biografias, milagres, mapas e curiosidades.
+- [awesome-tools](https://github.com/juninmd/awesome-tools) — Python · 3 ★ · coleção curada de ferramentas, utilitários e recursos para desenvolvedores.
+- [meu-amor](https://github.com/juninmd/meu-amor) — JavaScript · 3 ★ · site estático com céu estrelado, linha do tempo de fotos, mini-jogos e uma carta.
+- [ai-session-monitor](https://github.com/juninmd/ai-session-monitor) — Rust · 1 ★ · app de bandeja do Windows que mostra a cota restante de sessões de IA em 16 provedores.
+
+## Stack
+
+`TypeScript` · `Rust` · `Java` · `Kotlin` · `Python` · `C#` · `Shell`
 
 ---
 
-## 🔥 Em destaque: [tokenix](https://github.com/juninmd/tokenix)
-
-> Entrega ao seu agente de IA só a fatia do código de que ele precisa, não o arquivo inteiro. Índice local em SQLite, grafo de símbolos (tree-sitter), leitura cirúrgica, **filtros determinísticos de saída** (528+) e hooks nativos para Claude Code, Codex, Copilot, Antigravity, OpenCode e qualquer cliente MCP. Escrito em Rust 🦀, sem modelo, sem embeddings e sem daemon.
-
-<div align="center">
-  <a href="https://github.com/juninmd/tokenix"><img src="https://img.shields.io/github/stars/juninmd/tokenix?style=for-the-badge&logo=github&color=a965f2&labelColor=0d1117" alt="Stars do tokenix"/></a>
-  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"/>
-  <img src="https://img.shields.io/badge/símbolos%20%C2%B7%20filtros%20%C2%B7%20hooks-00e5ff?style=for-the-badge&labelColor=0d1117" alt="Grafo de símbolos, filtros e hooks"/>
-</div>
-
-## ⚡ Arsenal
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=java,kotlin,ts,js,python,rust,cs,dart,angular,react,nextjs,nodejs,spring,postgres,docker,aws,git,linux&perline=9&theme=dark" alt="Skills"/>
-</div>
-
-## 🏆 Top repositórios
-
 <!--COUNT:START-->
-**111** repositórios públicos · atualizado em 2026-12-14
+<p align="center"><sub><strong>107</strong> repositórios públicos · atualizado em 2026-12-19</sub></p>
 <!--COUNT:END-->
 
-<!--TOP:START-->
-| Repo | Linguagem | Stars | Descrição |
-|---|---|---|---|
-| [**tokenix**](https://github.com/juninmd/tokenix) | Rust | ⭐ 16 | Local semantic search, symbol graphs, secret scanning and output filters that save 60-90% of LLM tokens for coding agents. |
-| [**roadmap-developer**](https://github.com/juninmd/roadmap-developer) | TypeScript | ⭐ 8 | Roadmap Developer 2026: study tracks from junior to specialist, focused on AI, architecture and green software. |
-| [**canto-widget**](https://github.com/juninmd/canto-widget) | TypeScript | ⭐ 6 | Corner widget desktop app (Tauri + React) with an encrypted vault and zero-knowledge sync to Google Drive. |
-| [**dotfiles**](https://github.com/juninmd/dotfiles) | Shell | ⭐ 6 | Reproducible dev environment for Windows, macOS and Linux with a TUI installer and checksum-verified bootstrap. |
-| [**ultimate-mugen**](https://github.com/juninmd/ultimate-mugen) | Rust | ⭐ 5 | Modern 2D fighting game engine in Rust that runs classic M.U.G.E.N characters and stages on desktop, mobile and web. |
-| [**github-assistance**](https://github.com/juninmd/github-assistance) | TypeScript | ⭐ 3 | Fleet of 17 AI agents that maintains a GitHub portfolio: PR review and merge, secret scans, dependency and README upkeep. |
-<!--TOP:END-->
-
-## 🧠 Linguagens (por nº de repos)
-
-<!--LANGS:START-->
-```text
-TypeScript   ████████████████████ 60
-JavaScript   █████ 16
-Rust         ████ 11
-Python       ████ 11
-C#           █ 2
-Dart         █ 2
-```
-<!--LANGS:END-->
-
-## 🐍 The Guardian
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/juninmd/juninmd/output/github-contribution-grid-snake.svg" alt="Snake" width="100%"/>
-</div>
-
-<div align="center">
-  <sub>Seções dinâmicas geradas por <a href="scripts/update-readme.mjs"><code>scripts/update-readme.mjs</code></a> — atualizadas semanalmente ou manualmente pelo workflow <i>Update README</i>.</sub>
-</div>
+<p align="center">
+  <sub><a href="https://github.com/juninmd?tab=repositories">Explorar todos os repositórios</a> · README atualizado automaticamente toda segunda-feira</sub>
+</p>
