@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const USER = 'juninmd';
 const README = new URL('../README.md', import.meta.url);
+// Repos fora de qualquer destaque automático (o README do perfil é curado).
+const EXCLUDED = new Set(['tokenix', 'token-x']);
+// Lista curada de destaques; a ordem do README é preservada entre execuções.
+export const CURATED = ['mika', 'canto-widget', 'ultimate-mugen', 'skills', 'arbor'];
 
 /** Troca o conteúdo entre `<!--NAME:START-->` e `<!--NAME:END-->`. */
 export function replaceSection(text, name, body) {
@@ -13,15 +17,19 @@ export function replaceSection(text, name, body) {
   return text.replace(re, (_, start, end) => `${start}\n${body}\n${end}`);
 }
 
-/** Repos públicos e ativos do próprio usuário (exclui forks, arquivados e o repo do perfil). */
-const isVisible = (r) => !r.fork && !r.archived && !r.private && r.name !== USER;
+/** Seção opcional: só atualiza se o marcador existir no README. */
+export function hasSection(text, name) {
+  return new RegExp(`<!--${name}:START-->[\\s\\S]*?<!--${name}:END-->`).test(text);
+}
 
-/** Filtra repos públicos próprios e ordena por estrelas (desempate: push mais recente; repo vazio tem `pushed_at` nulo). */
-export function pickTop(repos, n = 6) {
-  return repos
-    .filter(isVisible)
-    .sort((a, b) => b.stargazers_count - a.stargazers_count || (b.pushed_at || '').localeCompare(a.pushed_at || ''))
-    .slice(0, n);
+/** Repos públicos e ativos do próprio usuário (exclui forks, arquivados, o repo do perfil e os excluídos). */
+const isVisible = (r) => !r.fork && !r.archived && !r.private && r.name !== USER && !EXCLUDED.has(String(r.name).toLowerCase());
+
+/** Seleciona a curadoria fixa na ordem definida, ignorando repos invisíveis ou ausentes. */
+export function pickTop(repos, names = CURATED) {
+  const visible = repos.filter(isVisible);
+  const byName = new Map(visible.map((r) => [String(r.name).toLowerCase(), r]));
+  return names.map((name) => byName.get(String(name).toLowerCase())).filter(Boolean);
 }
 
 /** Linhas de tabela markdown para os repositórios. */
@@ -37,14 +45,12 @@ export function renderTable(repos) {
   return ['| Repo | Linguagem | Stars | Descrição |', '|---|---|---|---|', ...rows].join('\n');
 }
 
-/** Distribuição de linguagens como barras de texto. */
-export function renderLangs(repos, n = 6) {
-  const count = {};
-  for (const r of repos) if (r.language && isVisible(r)) count[r.language] = (count[r.language] || 0) + 1;
-  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, n);
-  const max = top[0]?.[1] || 1;
-  const lines = top.map(([l, c]) => `${l.padEnd(12)} ${'█'.repeat(Math.max(1, Math.round((c / max) * 20)))} ${c}`);
-  return '```text\n' + lines.join('\n') + '\n```';
+/** Aplica as seções dinâmicas presentes no README (TOP/COUNT são opcionais). */
+export function updateReadme(text, repos, date = new Date().toISOString().slice(0, 10)) {
+  let md = text;
+  if (hasSection(md, 'TOP')) md = replaceSection(md, 'TOP', renderTable(pickTop(repos)));
+  if (hasSection(md, 'COUNT')) md = replaceSection(md, 'COUNT', `**${repos.length}** repositórios públicos · atualizado em ${date}`);
+  return md;
 }
 
 async function fetchRepos() {
@@ -63,10 +69,7 @@ async function fetchRepos() {
 
 async function main() {
   const repos = (await fetchRepos()).filter((r) => !r.private);
-  let md = await readFile(README, 'utf8');
-  md = replaceSection(md, 'TOP', renderTable(pickTop(repos)));
-  md = replaceSection(md, 'LANGS', renderLangs(repos));
-  md = replaceSection(md, 'COUNT', `**${repos.length}** repositórios públicos · atualizado em ${new Date().toISOString().slice(0, 10)}`);
+  const md = updateReadme(await readFile(README, 'utf8'), repos);
   await writeFile(README, md);
 }
 
