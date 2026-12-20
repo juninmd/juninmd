@@ -45,21 +45,10 @@ export function renderTable(repos) {
   return ['| Repo | Linguagem | Stars | Descrição |', '|---|---|---|---|', ...rows].join('\n');
 }
 
-/** Distribuição de linguagens como barras de texto. */
-export function renderLangs(repos, n = 6) {
-  const count = {};
-  for (const r of repos) if (r.language && isVisible(r)) count[r.language] = (count[r.language] || 0) + 1;
-  const top = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, n);
-  const max = top[0]?.[1] || 1;
-  const lines = top.map(([l, c]) => `${l.padEnd(12)} ${'█'.repeat(Math.max(1, Math.round((c / max) * 20)))} ${c}`);
-  return '```text\n' + lines.join('\n') + '\n```';
-}
-
-/** Aplica as seções dinâmicas presentes no README (TOP/LANGS/COUNT são opcionais). */
+/** Aplica as seções dinâmicas presentes no README (TOP/COUNT são opcionais). */
 export function updateReadme(text, repos, date = new Date().toISOString().slice(0, 10)) {
   let md = text;
   if (hasSection(md, 'TOP')) md = replaceSection(md, 'TOP', renderTable(pickTop(repos)));
-  if (hasSection(md, 'LANGS')) md = replaceSection(md, 'LANGS', renderLangs(repos));
   if (hasSection(md, 'COUNT')) md = replaceSection(md, 'COUNT', `**${repos.length}** repositórios públicos · atualizado em ${date}`);
   return md;
 }

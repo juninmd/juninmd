@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:800080,100:000000&height=220&section=header&text=JUNINMD&fontSize=80&fontAlign=50&fontAlignY=38&animation=fadeIn&fontColor=ffffff&desc=Digital%20Alchemist%20%7C%20Tech%20Lead&descSize=20&descAlign=50&descAlignY=62" alt="Juninmd" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:800080,100:000000&height=220&section=header&text=JUNINMD&fontSize=80&fontAlign=50&fontAlignY=38&animation=fadeIn&fontColor=ffffff&desc=Antonio%20Carlos%20%7C%20Tech%20Lead%20%40%20LuizaLabs&descSize=20&descAlign=50&descAlignY=62" alt="Juninmd" width="100%"/>
   <br/>
   <img src="assets/hero.svg" alt="whoami — Antonio Carlos, Tech Lead @luizalabs" width="760"/>
   <br/><br/>
@@ -16,16 +16,12 @@
 > Companheiro de desktop com IA que conversa por voz ou texto, enxerga a sua tela e lembra o contexto. **Tauri + Rust**, orientado a plugins.
 
 <div align="center">
+  <img src="https://raw.githubusercontent.com/juninmd/mika/main/docs/assets/demo.gif" alt="Demonstração do mika: avatar, chat, voz, memória e visão de tela" width="760"/>
+  <br/><br/>
   <a href="https://github.com/juninmd/mika"><img src="https://img.shields.io/github/stars/juninmd/mika?style=for-the-badge&logo=github&color=a965f2&labelColor=0d1117" alt="Stars do mika"/></a>
   <img src="https://img.shields.io/badge/Tauri-24C8DB?style=for-the-badge&logo=tauri&logoColor=white&labelColor=0d1117" alt="Tauri"/>
   <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust"/>
   <img src="https://img.shields.io/badge/voz%20%C2%B7%20tela%20%C2%B7%20plugins-00e5ff?style=for-the-badge&labelColor=0d1117" alt="Voz, tela e plugins"/>
-</div>
-
-## ⚡ Arsenal
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=java,kotlin,ts,js,python,rust,cs,dart,angular,react,nextjs,nodejs,spring,postgres,docker,aws,git,linux&perline=9&theme=dark" alt="Skills"/>
 </div>
 
 ## 🏆 Top repositórios
@@ -43,19 +39,6 @@
 | [**skills**](https://github.com/juninmd/skills) | JavaScript | ⭐ 2 | 39 engineering skills that turn AI coding assistants into evidence-first operators, from intent discovery to reproducible proof. |
 | [**arbor**](https://github.com/juninmd/arbor) | Rust | ⭐ 1 | Fast, polished cross-platform file explorer in Rust with fuzzy filter, tabs and system search. |
 <!--TOP:END-->
-
-## 🧠 Linguagens (por nº de repos)
-
-<!--LANGS:START-->
-```text
-TypeScript   ████████████████████ 50
-JavaScript   █████ 13
-Python       ████ 11
-Rust         ████ 10
-C#           █ 2
-Kotlin       █ 1
-```
-<!--LANGS:END-->
 
 ## 🐍 The Guardian
 
