@@ -19,7 +19,7 @@ Profile repository for `juninmd` (GitHub profile README). The README is partly g
 - `README.md` — profile page; dynamic sections are rewritten by the script
 - `scripts/update-readme.mjs` — fetches data and rewrites README sections
 - `test/` — `node --test` tests for the script and repository configuration
-- `assets/banner-light.svg`, `assets/banner-dark.svg`, `devcard.svg` — visual elements
+- `assets/hero.svg`, `devcard.svg` — visual elements
 - `.github/workflows/` — `validate.yml` (reusable validation), `update-readme.yml` (weekly schedule + manual dispatch), `release-drafter.yml`, `sast.yml`, `security.yml`
 - `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `GEMINI.md` — roadmap, history, contribution rules, Gemini guidance
 

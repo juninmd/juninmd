@@ -2,7 +2,7 @@
 
 ## Current State
 - This is a GitHub profile repository (`juninmd/juninmd`).
-- `README.md` has dynamic sections (repository count, plus optional top-repo and language sections) rewritten between `<!--NAME:START/END-->` markers by `scripts/update-readme.mjs`; `assets/banner-light.svg`, `assets/banner-dark.svg` and `devcard.svg` are static visual assets. `scripts/update-readme.mjs` never includes `tokenix` in highlighted repo sections.
+- `README.md` has dynamic sections (repository count, top repos, language distribution) rewritten between `<!--NAME:START/END-->` markers by `scripts/update-readme.mjs`; `assets/hero.svg` and `devcard.svg` are static visual assets.
 - Active workflows in `.github/workflows/`:
   - `validate.yml`: reusable validation from `juninmd/base-actions` on pull requests and pushes to `main`/`master`.
   - `update-readme.yml`: weekly schedule (`0 6 * * 1`) plus `workflow_dispatch`; runs tests, refreshes the README and commits with `[skip ci]`.

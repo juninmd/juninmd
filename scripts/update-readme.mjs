@@ -6,6 +6,8 @@ const USER = 'juninmd';
 const README = new URL('../README.md', import.meta.url);
 // Repos fora de qualquer destaque automático (o README do perfil é curado).
 const EXCLUDED = new Set(['tokenix', 'token-x']);
+// Lista curada de destaques; a ordem do README é preservada entre execuções.
+export const CURATED = ['mika', 'canto-widget', 'ultimate-mugen', 'skills', 'arbor'];
 
 /** Troca o conteúdo entre `<!--NAME:START-->` e `<!--NAME:END-->`. */
 export function replaceSection(text, name, body) {
@@ -23,12 +25,11 @@ export function hasSection(text, name) {
 /** Repos públicos e ativos do próprio usuário (exclui forks, arquivados, o repo do perfil e os excluídos). */
 const isVisible = (r) => !r.fork && !r.archived && !r.private && r.name !== USER && !EXCLUDED.has(String(r.name).toLowerCase());
 
-/** Filtra repos públicos próprios e ordena por estrelas (desempate: push mais recente; repo vazio tem `pushed_at` nulo). */
-export function pickTop(repos, n = 6) {
-  return repos
-    .filter(isVisible)
-    .sort((a, b) => b.stargazers_count - a.stargazers_count || (b.pushed_at || '').localeCompare(a.pushed_at || ''))
-    .slice(0, n);
+/** Seleciona a curadoria fixa na ordem definida, ignorando repos invisíveis ou ausentes. */
+export function pickTop(repos, names = CURATED) {
+  const visible = repos.filter(isVisible);
+  const byName = new Map(visible.map((r) => [String(r.name).toLowerCase(), r]));
+  return names.map((name) => byName.get(String(name).toLowerCase())).filter(Boolean);
 }
 
 /** Linhas de tabela markdown para os repositórios. */
@@ -54,17 +55,12 @@ export function renderLangs(repos, n = 6) {
   return '```text\n' + lines.join('\n') + '\n```';
 }
 
-/** Contador público em HTML discreto para o rodapé. */
-export function renderCount(count, date) {
-  return `<p align="center"><sub><strong>${count}</strong> repositórios públicos · atualizado em ${date}</sub></p>`;
-}
-
 /** Aplica as seções dinâmicas presentes no README (TOP/LANGS/COUNT são opcionais). */
 export function updateReadme(text, repos, date = new Date().toISOString().slice(0, 10)) {
   let md = text;
   if (hasSection(md, 'TOP')) md = replaceSection(md, 'TOP', renderTable(pickTop(repos)));
   if (hasSection(md, 'LANGS')) md = replaceSection(md, 'LANGS', renderLangs(repos));
-  if (hasSection(md, 'COUNT')) md = replaceSection(md, 'COUNT', renderCount(repos.length, date));
+  if (hasSection(md, 'COUNT')) md = replaceSection(md, 'COUNT', `**${repos.length}** repositórios públicos · atualizado em ${date}`);
   return md;
 }
 
