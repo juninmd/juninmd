@@ -33,3 +33,12 @@ test('release-drafter.yml é UTF-8 sem BOM e tem títulos de categoria legíveis
     assert.ok(config.includes(title), `título ausente: ${title}`);
   }
 });
+
+test('hero.svg mostra todo o texto quando a pessoa pede menos movimento', async () => {
+  const svg = await readFile(path.join(root, 'assets/hero.svg'), 'utf8');
+  assert.match(svg, /@media \(prefers-reduced-motion: reduce\) \{ \* \{ animation: none !important \} \}/);
+  // Sem animação, vale o estado base: nada pode nascer escondido nem depender de <animate> (SMIL ignora a media query).
+  assert.ok(!/<animate/.test(svg), 'animação SMIL em hero.svg');
+  const base = svg.replace(/@keyframes \w+ \{ [^{]*\{[^}]*\} \}/g, '');
+  assert.ok(!/opacity:\s*0[;\s}]/.test(base), 'texto escondido fora de @keyframes');
+});
