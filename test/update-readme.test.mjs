@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { replaceSection, hasSection, pickTop, renderTable, updateReadme, CURATED } from '../scripts/update-readme.mjs';
+import { replaceSection, hasSection, pickTop, renderTable, updateReadme, assertComplete, shownCount, fetchRepos, CURATED } from '../scripts/update-readme.mjs';
 
 const repo = (name, stars, extra = {}) => ({
   name, html_url: `https://github.com/juninmd/${name}`, language: 'Rust', description: 'a|b',
@@ -97,4 +97,28 @@ test('updateReadme é idempotente com a curadoria e preserva o restante do READM
   assert.equal(updateReadme(once, repos, '2026-12-20'), once);
   assert.match(once, /^# perfil\n/);
   assert.match(once, /## The Guardian$/);
+});
+
+test('assertComplete recusa resposta vazia, cortada ou sem nenhum destaque', () => {
+  const full = [...CURATED.map((name) => repo(name, 1)), ...Array.from({ length: 95 }, (_, i) => repo(`r${i}`, 0))];
+  assert.doesNotThrow(() => assertComplete(full, 95));
+  assert.throws(() => assertComplete([], 95), /0 repositórios, o README mostra 95/);
+  assert.throws(() => assertComplete(full.slice(0, 40), 95), /Resposta incompleta/);
+  assert.throws(() => assertComplete(full.slice(CURATED.length), 95), /Resposta incompleta/);
+  // Arquivar ou fechar um destaque é normal: ele só sai da tabela.
+  assert.doesNotThrow(() => assertComplete(full.slice(1), 95));
+});
+
+test('shownCount lê o total que está no README', () => {
+  assert.equal(shownCount('<!--COUNT:START-->\n**95** repositórios públicos\n<!--COUNT:END-->'), 95);
+  assert.equal(shownCount('sem contador'), 0);
+});
+
+test('fetchRepos junta as páginas e recusa resposta que não é lista', async () => {
+  const pages = [Array.from({ length: 100 }, (_, i) => repo(`r${i}`, 0)), [repo('ultimo', 0)]];
+  const answer = (body) => ({ ok: true, json: async () => body });
+  const repos = await fetchRepos(async (url) => answer(pages[Number(new URL(url).searchParams.get('page')) - 1]));
+  assert.equal(repos.length, 101);
+  await assert.rejects(fetchRepos(async () => answer({ message: 'indisponível' })), /lista de repositórios/);
+  await assert.rejects(fetchRepos(async () => ({ ok: false, status: 502 })), /GitHub API 502/);
 });
