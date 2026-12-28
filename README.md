@@ -27,7 +27,7 @@
 ## 🏆 Top repositórios
 
 <!--COUNT:START-->
-**95** repositórios públicos · atualizado em 2026-12-21
+**93** repositórios públicos · atualizado em 2026-12-28
 <!--COUNT:END-->
 
 <!--TOP:START-->
@@ -36,7 +36,7 @@
 | [**mika**](https://github.com/juninmd/mika) | TypeScript | ⭐ 1 | Mika — AI desktop companion that chats by voice or text, sees your screen and remembers context. Tauri + Rust, plugin-first. |
 | [**canto-widget**](https://github.com/juninmd/canto-widget) | TypeScript | ⭐ 6 | Corner widget desktop app (Tauri + React) with an encrypted vault and zero-knowledge sync to Google Drive. |
 | [**ultimate-mugen**](https://github.com/juninmd/ultimate-mugen) | Rust | ⭐ 5 | Modern 2D fighting game engine in Rust that runs classic M.U.G.E.N characters and stages on desktop, mobile and web. |
-| [**skills**](https://github.com/juninmd/skills) | JavaScript | ⭐ 2 | 39 engineering skills that turn AI coding assistants into evidence-first operators, from intent discovery to reproducible proof. |
+| [**skills**](https://github.com/juninmd/skills) | JavaScript | ⭐ 2 | 63 engineering skills that turn AI coding assistants into evidence-first operators, from intent discovery to reproducible proof. |
 | [**arbor**](https://github.com/juninmd/arbor) | Rust | ⭐ 1 | Fast, polished cross-platform file explorer in Rust with fuzzy filter, tabs and system search. |
 <!--TOP:END-->
 
